@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest: #073d2b;
+  --forest-deep: #03271d;
+  --organic: #13864b;
+  --gold: #e6b94f;
+  --cream: #f8f4e9;
+  --charcoal: #17251e;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: 'Figtree', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -0.01em; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-gold { @apply btn bg-gold text-forest-deep hover:bg-gold-soft shadow-glow; }
+  .btn-forest { @apply btn bg-forest text-cream hover:bg-organic; }
+  .btn-ghost { @apply btn border border-white/30 hover:bg-white/10; }
+  .glass { @apply bg-white/10 backdrop-blur-xl border border-white/15; }
+  .card { @apply rounded-3xl bg-white shadow-lift border border-forest/5; }
+  .field { @apply w-full rounded-2xl border border-forest/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-organic focus:ring-2 focus:ring-organic/20; }
+  .demo-badge { @apply inline-flex items-center rounded-full bg-gold/20 px-3 py-1 text-xs font-semibold text-gold; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@layer components {
+  .tbl { @apply w-full text-left text-sm; }
+  .tbl th { @apply whitespace-nowrap border-b border-forest/10 px-3 py-2.5 text-xs font-semibold text-charcoal/60; }
+  .tbl td { @apply border-b border-forest/5 px-3 py-3 align-middle; }
+  .tbl tr:last-child td { @apply border-b-0; }
+  .label { @apply mb-1.5 block text-sm font-medium text-charcoal/80; }
+}
